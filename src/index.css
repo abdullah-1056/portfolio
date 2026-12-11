@@ -619,7 +619,6 @@ section {
 }
 
 /* Wireframe HUD Mode from Reference Video Frame 52 */
-body.hud-wireframe-active .hero-portrait-card,
 body.hud-wireframe-active .mini-hud-card,
 body.hud-wireframe-active .flagship-core-card,
 body.hud-wireframe-active .deploy-card,
@@ -672,7 +671,7 @@ body.hud-wireframe-active .contact-form-panel {
 
 #home .wrap.hero-wrap {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: 1fr;
   gap: 60px;
   align-items: center;
   width: 100%;
@@ -754,99 +753,6 @@ body.hud-wireframe-active .contact-form-panel {
 .metric-sep {
   color: var(--text-faint);
   font-size: 16px;
-}
-
-/* Center / Right Portrait & Stacked HUD Cards matching Reference Video */
-.hero-card-side {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-}
-
-.hero-portrait-card {
-  width: 100%;
-  max-width: 320px;
-  background: var(--bg-card);
-  border: 1px solid rgba(var(--accent-rgb), 0.45);
-  border-radius: 6px;
-  padding: 14px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(var(--accent-rgb), 0.2);
-  position: relative;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-  cursor: pointer;
-}
-
-.hero-portrait-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(var(--accent-rgb), 0.35);
-}
-
-.card-top-tag {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--accent-red);
-  font-weight: 700;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  font-family: var(--mono);
-}
-
-.hero-portrait-img {
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  display: block;
-  border-radius: 4px;
-  border: 1px solid var(--line);
-  filter: contrast(1.05);
-}
-
-.hero-portrait-fallback {
-  width: 100%;
-  height: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.15) 0%, rgba(5, 5, 8, 0.95) 75%);
-  border-radius: 4px;
-  border: 1px solid rgba(var(--accent-rgb), 0.25);
-  gap: 16px;
-}
-
-.hero-avatar-svg {
-  width: 110px;
-  height: 110px;
-  filter: drop-shadow(0 0 16px rgba(var(--accent-rgb), 0.5));
-}
-
-.fallback-hud-text {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent-red);
-}
-
-.card-bottom-tag {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  font-weight: 700;
-  font-family: var(--mono);
-}
-
-.card-bottom-tag .status-dot.green {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #00ff88;
-  box-shadow: 0 0 6px #00ff88;
 }
 
 /* Stacked Mini Autonomous Core HUD Cards from Reference Video Frames 1 & 55 */

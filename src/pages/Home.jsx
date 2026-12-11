@@ -259,7 +259,6 @@ export default function Home() {
   }, [])
 
   const get = (key, fallback = '') => content[key] || fallback
-  const heroImage = get('hero_image_url') || get('profile_image_url')
   const aboutImage = get('about_image_url') || get('profile_image_url')
   const parseTags = (tags) => {
     if (Array.isArray(tags)) return tags
@@ -434,46 +433,6 @@ export default function Home() {
                   <span>{get('hero_explore_btn_text', 'EXPLORE WORK')}</span>
                   <svg className="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                 </a>
-              </div>
-            </div>
-
-            {/* Right Side: Portrait Card matching video */}
-            <div className="hero-card-side">
-              <div 
-                className="hero-portrait-card" 
-                onClick={() => {
-                  if (heroImage) {
-                    setActiveLightboxImg(heroImage)
-                    setShowProfileImage(true)
-                  }
-                }} 
-                role="button"
-                tabIndex={0}
-                aria-label="Enlarge portrait"
-                onKeyDown={(e) => { 
-                  if (e.key === 'Enter' && heroImage) {
-                    setActiveLightboxImg(heroImage)
-                    setShowProfileImage(true)
-                  }
-                }}
-              >
-                <div className="card-top-tag">{get('hero_portrait_tag', '# SOVEREIGN SILICON ACTIVE')}</div>
-                {heroImage ? (
-                  <img src={heroImage} alt="Profile" className="hero-portrait-img" />
-                ) : (
-                  <div className="hero-portrait-fallback">
-                    <svg viewBox="0 0 120 120" className="hero-avatar-svg" fill="none">
-                      <circle cx="60" cy="46" r="26" stroke="var(--accent-red)" strokeWidth="2" strokeDasharray="4 2" />
-                      <circle cx="60" cy="46" r="18" fill="var(--accent-red)" fillOpacity="0.12" />
-                      <path d="M24 102c0-20 16-36 36-36s36 16 36 36" stroke="var(--accent-red)" strokeWidth="2" />
-                      <line x1="10" y1="60" x2="110" y2="60" stroke="var(--accent-red)" strokeWidth="0.8" strokeDasharray="2 4" strokeOpacity="0.5" />
-                    </svg>
-                  </div>
-                )}
-                <div className="card-bottom-tag">
-                  <span className="status-dot green" />
-                  <span>{get('hero_identity_tag', 'IDENTITY: IFAQUE // VERIFIED')}</span>
-                </div>
               </div>
             </div>
           </div>
@@ -974,7 +933,7 @@ export default function Home() {
         )}
 
         {/* Profile Image Lightbox */}
-        {showProfileImage && (activeLightboxImg || aboutImage || heroImage || get('profile_image_url')) && (
+        {showProfileImage && (activeLightboxImg || aboutImage || get('profile_image_url')) && (
           <div
             className="profile-lightbox"
             role="dialog"
@@ -992,7 +951,7 @@ export default function Home() {
             </button>
             <div className="profile-lightbox-wrap" onClick={(e) => e.stopPropagation()}>
               <img
-                src={activeLightboxImg || aboutImage || heroImage || get('profile_image_url')}
+                src={activeLightboxImg || aboutImage || get('profile_image_url')}
                 alt="Profile"
                 className="profile-lightbox-image"
               />
