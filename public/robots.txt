@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /mgmt-a7f3k9
+
+Sitemap: https://abd-ifaque.vercel.app/sitemap.xml

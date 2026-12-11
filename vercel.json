@@ -1,8 +1,14 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.svg|icons\\.svg).*)", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/mgmt-a7f3k9",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
