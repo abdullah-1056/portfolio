@@ -698,11 +698,16 @@ export default function Home() {
             <div className="section-label"><span className="label-prefix">// 06</span> PROJECTS</div>
             <h2>FEATURED<br/><span className="accent">PROJECTS</span></h2>
             <div className="projects-grid">
-              {projects.map((project, i) => (
+              {projects.map((project, i) => {
+                const rawStatus = content[`project_status_${project.id}`]
+                const projectBadge = rawStatus === '__HIDDEN__'
+                  ? ''
+                  : (rawStatus || project.status || 'DEPLOYED').trim()
+                return (
                 <div key={project.id} className="project-card">
                   <div className="project-card-header">
                     <div className="project-number">{String(i + 1).padStart(2, '0')}</div>
-                    <div className="project-type-badge">DEPLOYED</div>
+                    {projectBadge && <div className="project-type-badge">{projectBadge}</div>}
                   </div>
                   {project.image_url && (
                     <div className="project-media">
@@ -748,7 +753,8 @@ export default function Home() {
                     )}
                   </div>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>

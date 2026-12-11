@@ -540,45 +540,6 @@ section {
   box-shadow: 0 0 6px currentColor;
 }
 
-/* Agent Inspector Bounding Box */
-.agent-inspect-box {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  border: 1.5px dashed rgba(0, 240, 255, 0.75);
-  background: rgba(0, 240, 255, 0.05);
-  z-index: 997;
-  border-radius: 3px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  opacity: 0;
-  will-change: transform, width, height, opacity;
-}
-
-.inspect-corner {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-color: #00f0ff;
-}
-.inspect-corner.tl { top: -2px; left: -2px; border-top: 2px solid; border-left: 2px solid; }
-.inspect-corner.tr { top: -2px; right: -2px; border-top: 2px solid; border-right: 2px solid; }
-.inspect-corner.bl { bottom: -2px; left: -2px; border-bottom: 2px solid; border-left: 2px solid; }
-.inspect-corner.br { bottom: -2px; right: -2px; border-bottom: 2px solid; border-right: 2px solid; }
-
-.inspect-dim-tag {
-  position: absolute;
-  bottom: -20px;
-  left: 0;
-  background: #00f0ff;
-  color: #000000;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 2px;
-  font-family: var(--mono);
-}
-
 /* Bottom Agent Dock Controller */
 .agent-dock-bar {
   position: fixed;
@@ -640,7 +601,7 @@ section {
 
 .dock-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ff1e44, #00f0ff);
+  background: linear-gradient(90deg, var(--accent-red), #00f0ff);
   transition: width 0.3s ease;
 }
 
@@ -1116,14 +1077,14 @@ body.hud-wireframe-active .contact-form-panel {
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, #ff1e44 0%, #ba0022 100%);
-  border-color: #ff1e44;
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-deep) 100%);
+  border-color: var(--accent-red);
   color: #ffffff;
   box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.45);
 }
 
 .btn.primary:hover {
-  background: linear-gradient(135deg, #ff3355 0%, #d4002a 100%);
+  background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.75);
   transform: translateY(-2px);
   color: #ffffff;
@@ -1919,7 +1880,7 @@ body.hud-wireframe-active .contact-form-panel {
 }
 
 .badge-red {
-  color: #ff1e44;
+  color: var(--accent-red);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
 }
@@ -3086,10 +3047,15 @@ body.hud-wireframe-active .contact-form-panel {
 .form-group select {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23ff1e44' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%2300d2ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 18px center;
   padding-right: 44px;
+}
+
+[data-theme="red"] .form-group select,
+body.theme-red .form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23ff1e44' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .form-row {
@@ -3101,9 +3067,9 @@ body.hud-wireframe-active .contact-form-panel {
 .btn-submit {
   width: 100%;
   padding: 16px 24px;
-  background: linear-gradient(135deg, #ff1e44 0%, #ba0022 100%);
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-deep) 100%);
   color: #ffffff;
-  border: 1px solid #ff1e44;
+  border: 1px solid var(--accent-red);
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3116,7 +3082,7 @@ body.hud-wireframe-active .contact-form-panel {
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ff3355 0%, #d4002a 100%);
+  background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.7);
   transform: translateY(-2px);
 }
@@ -3282,9 +3248,9 @@ body.hud-wireframe-active .contact-form-panel {
 .modal-submit {
   width: 100%;
   padding: 14px 24px;
-  background: linear-gradient(135deg, #ff1e44 0%, #ba0022 100%);
+  background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-red-deep) 100%);
   color: #fff;
-  border: 1px solid #ff1e44;
+  border: 1px solid var(--accent-red);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3298,7 +3264,7 @@ body.hud-wireframe-active .contact-form-panel {
 }
 
 .modal-submit:hover {
-  background: linear-gradient(135deg, #ff3355 0%, #d4002a 100%);
+  background: linear-gradient(135deg, var(--accent-red-hover) 0%, var(--accent-red) 100%);
   box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.7);
 }
 

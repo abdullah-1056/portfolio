@@ -9,6 +9,7 @@ const ADMIN_EMAIL = 'mdabdullah2002111@gmail.com'
 // Supabase storage buckets (set VITE_SUPABASE_BUCKET in env or dashboard)
 const SUPABASE_BUCKET = import.meta.env.VITE_SUPABASE_BUCKET || 'project-images'
 const WRITEUPS_BUCKET = 'writeups' // Separate bucket for writeup PDFs
+const PROJECT_STATUS_PRESETS = ['DEPLOYED', 'NOT DEPLOYED', 'IN PROGRESS', 'SOURCE CODE', 'ANDROID APP']
 
 function errorMessage(error, fallback) {
   const usable = value => typeof value === 'string' && value.trim() && value.trim() !== '{}'
@@ -716,6 +717,9 @@ function AdminDashboard({ logout }) {
     const { error } = await supabase.from(table).delete().eq('id', id)
     if (error) return toast(error)
     setRows(rows.filter(r => r.id !== id))
+    if (table === 'projects' && content[`project_status_${id}`] !== undefined) {
+      sc(`project_status_${id}`, '')
+    }
 
     const cleanupErrors = await Promise.all(
       storageFiles.map(({ bucket, url }) => deleteFileFromStorage(bucket, url))
@@ -1277,6 +1281,64 @@ function AdminDashboard({ logout }) {
                   <DeleteButton onClick={() => deleteRow('projects', pr.id, setProjects, projects)} />
                 </div>
                 <Field label="Title" value={pr.title || ''} onChange={v => updateRow('projects', projects, setProjects, pr.id, 'title', v)} />
+                {(() => {
+                  const statusKey = `project_status_${pr.id}`
+                  const rawStatus = content[statusKey]
+                  const isHidden = rawStatus === '__HIDDEN__'
+                  const activeLabel = isHidden ? '__HIDDEN__' : (rawStatus || 'DEPLOYED').toUpperCase()
+                  return (
+                    <div style={{marginBottom:'20px'}}>
+                      <Field
+                        label="Status Badge (shown on card header)"
+                        value={isHidden ? '' : (rawStatus || '')}
+                        onChange={v => sc(statusKey, v)}
+                        hint={isHidden ? 'Currently hidden on homepage. Type a label or click a preset below to show.' : 'Default: DEPLOYED. Type any custom label (e.g. NOT DEPLOYED, IN PROGRESS) or choose a preset.'}
+                      />
+                      <div style={{display:'flex',flexWrap:'wrap',gap:'6px',marginTop:'-12px'}}>
+                        {PROJECT_STATUS_PRESETS.map(preset => {
+                          const selected = activeLabel === preset
+                          return (
+                            <button
+                              key={preset}
+                              type="button"
+                              onClick={() => sc(statusKey, preset)}
+                              style={{
+                                padding:'4px 10px',
+                                fontSize:'10px',
+                                fontFamily:'var(--mono)',
+                                fontWeight:'700',
+                                letterSpacing:'0.04em',
+                                cursor:'pointer',
+                                border:'1px solid rgba(255,255,255,0.18)',
+                                background: selected ? 'var(--accent-blue)' : 'transparent',
+                                color: selected ? ADMIN_TEXT : 'var(--text-dim)',
+                              }}
+                            >
+                              {preset}
+                            </button>
+                          )
+                        })}
+                        <button
+                          type="button"
+                          onClick={() => sc(statusKey, isHidden ? 'DEPLOYED' : '__HIDDEN__')}
+                          style={{
+                            padding:'4px 10px',
+                            fontSize:'10px',
+                            fontFamily:'var(--mono)',
+                            fontWeight:'700',
+                            letterSpacing:'0.04em',
+                            cursor:'pointer',
+                            border:'1px solid rgba(255,68,68,0.45)',
+                            background: isHidden ? '#ff4444' : 'transparent',
+                            color: isHidden ? '#fff' : '#ff6b6b',
+                          }}
+                        >
+                          {isHidden ? 'HIDDEN (CLICK TO SHOW)' : 'HIDE BADGE'}
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })()}
                 <Field label="Description" value={pr.description || ''} onChange={v => updateRow('projects', projects, setProjects, pr.id, 'description', v)} multiline />
                 <Field label="Tags (comma separated)"
                   value={pr._tags_edit !== undefined ? pr._tags_edit : (Array.isArray(pr.tags) ? pr.tags.join(', ') : (pr.tags || ''))}

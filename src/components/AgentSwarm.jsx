@@ -35,13 +35,9 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
       tx: 300,
       ty: 200,
       angle: (i / AGENTS.length) * Math.PI * 2,
-      orbitRadius: 90 + (i % 3) * 35,
-      inspecting: null,
-      inspectTimer: 0
+      orbitRadius: 90 + (i % 3) * 35
     }))
   )
-
-  const inspectBoxRef = useRef(null)
 
   useEffect(() => {
     function handleResize() {
@@ -62,7 +58,6 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
     const targetFpsInterval = 1000 / 35 // 35 FPS: smooth motion with zero frame drops
 
     const agentEls = AGENTS.map((_, i) => document.getElementById(`agent-cursor-${i}`))
-    const inspectEl = inspectBoxRef.current
 
     // Scan interactive DOM elements once every 3 seconds - eliminates layout thrashing!
     function scanTargets() {
@@ -80,8 +75,7 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
               left: r.left,
               top: r.top,
               width: r.width,
-              height: r.height,
-              label: `${Math.round(r.width)} × ${Math.round(r.height)} // ${el.tagName.toLowerCase()}`
+              height: r.height
             })
           }
         })
@@ -102,12 +96,9 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
         const target = cachedTargets[Math.floor(Math.random() * cachedTargets.length)]
         agent.tx = target.left + target.width * (0.2 + Math.random() * 0.6)
         agent.ty = target.top + target.height * (0.2 + Math.random() * 0.6)
-        agent.inspecting = target
-        agent.inspectTimer = 75
       } else {
         agent.tx = Math.max(50, Math.min(vw - 80, Math.random() * vw))
         agent.ty = Math.max(90, Math.min(vh - 120, Math.random() * vh))
-        agent.inspecting = null
       }
     }
 
@@ -138,7 +129,6 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
       setLayerCount(Math.min(252, Math.max(12, Math.round(12 + ratio * 240))))
 
       const isNearBottom = ratio > 0.8
-      let activeInspector = null
 
       agentsRef.current.forEach((a, i) => {
         const el = agentEls[i]
@@ -165,32 +155,11 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
             a.x += dx * a.speed
             a.y += dy * a.speed
           }
-
-          if (a.inspecting && a.inspectTimer > 0) {
-            a.inspectTimer--
-            if (a.inspectTimer > 25) {
-              activeInspector = a.inspecting
-            }
-          }
         }
 
         // Apply hardware-accelerated transform
         el.style.transform = `translate3d(${a.x}px, ${a.y}px, 0)`
       })
-
-      // Update cyan inspection bounding box
-      if (inspectEl) {
-        if (activeInspector && !isNearBottom) {
-          inspectEl.style.opacity = '1'
-          inspectEl.style.transform = `translate3d(${activeInspector.left}px, ${activeInspector.top}px, 0)`
-          inspectEl.style.width = `${activeInspector.width}px`
-          inspectEl.style.height = `${activeInspector.height}px`
-          const tag = inspectEl.querySelector('.inspect-dim-tag')
-          if (tag) tag.textContent = activeInspector.label
-        } else {
-          inspectEl.style.opacity = '0'
-        }
-      }
     }
 
     frameId = requestAnimationFrame(animate)
@@ -243,15 +212,6 @@ export default function AgentSwarm({ theme = 'blue', dockLabel = 'ABDULLAH' }) {
             </div>
           </div>
         ))}
-
-        {/* Figma/DevTools-Style Cyan Inspection Bounding Box */}
-        <div ref={inspectBoxRef} className="agent-inspect-box">
-          <span className="inspect-corner tl">+</span>
-          <span className="inspect-corner tr">+</span>
-          <span className="inspect-corner bl">+</span>
-          <span className="inspect-corner br">+</span>
-          <div className="inspect-dim-tag">284 × 42 // Layer_01</div>
-        </div>
       </div>
 
       {/* Futuristic Bottom Player / Agent Swarm Dock */}
