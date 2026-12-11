@@ -491,55 +491,6 @@ section {
   color: var(--accent-red);
 }
 
-/* ─── Autonomous Multi-Agent Swarm Overlay (From Reference Reel) ─── */
-.agent-swarm-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 998;
-  overflow: hidden;
-}
-
-.agent-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  will-change: transform;
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.agent-pointer-svg {
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
-  flex-shrink: 0;
-}
-
-.agent-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  background: rgba(5, 5, 8, 0.92);
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-}
-
-.agent-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  box-shadow: 0 0 6px currentColor;
-}
-
 /* Bottom Agent Dock Controller */
 .agent-dock-bar {
   position: fixed;
